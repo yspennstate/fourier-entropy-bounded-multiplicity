@@ -1,0 +1,2 @@
+covers: largest ratio of H(R)-t to the bound: 0.9290
+clauses: smallest slack in H/I <= 4 + 14(m-t)/t: 0.1956

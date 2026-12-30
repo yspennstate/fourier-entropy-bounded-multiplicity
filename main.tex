@@ -1,0 +1,346 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.05in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage{array,booktabs,longtable,needspace}
+\usepackage[hyphens]{url}
+\usepackage[hidelinks,pdftitle={Fourier entropy of unions of subcubes with bounded overlap and of conjunctions with few spare clauses},pdfauthor={Yitzchak Shmalo}]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]\raggedbottom
+\title{\bfseries Fourier entropy of unions of subcubes with bounded overlap\\ and of conjunctions with few spare
+clauses}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer
+Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research
+partnership with Axia (BRAG Research Partnership).}}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We bound the ratio of Fourier entropy to total influence of the sign of an event, asymptotically by $4$, for two
+families of events in the discrete cube. Let $2^{-t}$ be the probability of the event. The first family consists of the unions of
+$m$ subcubes in which no point lies in more than $B$ of them: the ratio tends to $4$ when
+$t\to\infty$ and $\sqrt B\log(2+m/B)=o(t)$, so for bounded $B$ it suffices that $\log m=o(t)$. The proof replaces the
+indicator of the union by a Chebyshev polynomial of the number of subcubes which contain a point. The second is the
+set of satisfying assignments of a conjunction of $m$ clauses: there the ratio is at most $4+14(m-t)/t$, so it tends
+to at most $4$ when $t/m\to1$. The Fourier entropy--influence conjecture of Friedgut and Kalai remains open.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+Logarithms are to base $2$ and $\ln$ is natural. For a function $g$ on $\{-1,1\}^n$ write
+$\hat g(S)=\E_x\,g(x)\prod_{i\in S}x_i$ with $x$ uniform. For a sign $f$ let $H(f)$ be the entropy of the law
+$S\mapsto\hat f(S)^2$ and $I(f)=\sum_S\hat f(S)^2|S|$ the total influence. The conjecture of Friedgut and
+Kalai~\cite{FK} asks for a constant $C$ with $H(f)\le C\,I(f)$. It is known, among other classes, for symmetric
+functions and read-once decision trees~\cite{OWZ}, for read-$k$ decision trees~\cite{WWW}, for linear threshold
+functions and unions of regular functions with bounded variable overlap~\cite{YS}, and for random DNF
+formulas~\cite{KLW}. Paraashar and Saurabh~\cite{PS} bound the entropy when the indicator of $f$ or of $-f$ is an
+exact nonnegative combination of indicators of affine subspaces, so that the weights of the subspaces through any
+point of the set add up to one.
+
+Here $A$ is a nonempty event of probability $p=2^{-t}<1$ and $f=1-2\mathbf 1_A$. For a union of $m$ subcubes it was
+shown in~\cite{Rare} that $H(f)/I(f)\to4$ when $t\to\infty$ and $(1+\log m)\log(2+\log m)=o(t)$, however the subcubes
+overlap. Four is the limit already for a single subcube. The first result below removes the second logarithm when the
+overlaps are bounded, and allows weights.
+
+\begin{theorem}\label{th:overlap-intro}
+Let $C_1,\dots,C_m$ be subcubes, $w_j\ge0$, $g=\sum_jw_j\mathbf 1_{C_j}$, $A=\{g>0\}$, and suppose $1\le g\le B$ on
+$A$. Put $\kappa=\sum_jw_j$. Along any sequence of such data with $t\to\infty$ and
+$\sqrt B\,\log(2+\kappa/B)=o(t)$, the ratio $H(f)/I(f)$ tends to $4$.
+\end{theorem}
+
+In words, bounded overlaps cost nothing at the leading order: the ratio is the one of a single subcube as soon as
+the number of subcubes is subexponential in $t$. With unit weights $g(x)$ is the number of subcubes containing $x$ and
+$\kappa=m$. No exact representation of
+$\mathbf 1_A$ is assumed: $g$ may take any values between $1$ and $B$ on $A$.
+
+The second result concerns intersections. Let $A$ be the set of satisfying assignments of a conjunction of $m$
+clauses, each clause a disjunction of literals in distinct variables. The complement of a union of $m$ subcubes is
+such a set. Here $t\le m$ follows from Theorem~\ref{th:cnf} below, with equality for $m$ clauses of one literal in
+distinct variables.
+
+\begin{theorem}\label{th:cnf-intro}
+For such an $A$,
+\[
+ \frac{H(f)}{I(f)}\le 4+14\,\frac{m-t}{t}.
+\]
+Consequently $\limsup H(f)/I(f)\le4$ when $t/m\to1$, and the limit is $4$ if moreover $t\to\infty$.
+\end{theorem}
+
+Section~\ref{sec:basic} records the identities which reduce both statements to the normalized spectrum of
+$\mathbf 1_A$. Section~\ref{sec:overlap} proves a bound for that spectrum from the spectral norm of $g$ and deduces
+Theorem~\ref{th:overlap-intro}. Section~\ref{sec:cnf} proves Theorem~\ref{th:cnf-intro}.
+
+\section{The indicator spectrum}\label{sec:basic}
+Put $a_S=\widehat{\mathbf 1_A}(S)$ and $R(S)=a_S^2/p$. Parseval gives $\sum_SR(S)=1$. Let $H(R)$ be its entropy,
+$L=\sum_SR(S)|S|$, and let $c$ be the mean number of $i$ such that flipping the $i$th coordinate of a uniform point
+of $A$ leaves $A$. Write $h_2$ for the binary entropy function and $v=4p(1-p)$.
+
+\begin{lemma}\label{lem:basic}
+One has $c=2L$, $t\le c$, $t\le H(R)$, and
+\[
+ H(f)=h_2(v)+4p\bigl(H(R)-h_2(p)\bigr),\qquad I(f)=4pL .
+\]
+\end{lemma}
+\begin{proof}
+Let $\alpha_i$ be the probability that flipping the $i$th coordinate of a uniform point of $A$ leaves $A$. The
+function $(\mathbf 1_A(x)-\mathbf 1_A(x^{i}))/2$, where $x^i$ is $x$ with the $i$th coordinate flipped, has the
+coefficients $a_S$ for $i\in S$ and zero otherwise, and its squared norm is $p\alpha_i/2$. Hence
+$\sum_{S\ni i}R(S)=\alpha_i/2$, and summing over $i$ gives $L=c/2$. For $X$ uniform on $A$, the $i$th bit given the
+other bits is fair when flipping it stays in $A$ and is determined otherwise, so
+by the chain rule and since further conditioning does not increase entropy,
+$n-t=H(X)\ge\sum_iH(X_i\mid X_{-i})=\sum_i(1-\alpha_i)=n-c$. Thus $t\le c$. Since $|a_S|\le p$, every
+$R(S)\le p$, so $H(R)\ge t$. Finally $\hat f(\emptyset)^2=1-v$ and $\hat f(S)^2=4p\,R(S)$ for $S\ne\emptyset$, while
+$R(\emptyset)=p$. Substituting these values in the two entropies and in the influence gives the identities.
+\end{proof}
+
+Since $h_2(v)/(4p)=t+O(1)$ as $t\to\infty$, Lemma~\ref{lem:basic} shows that $H(f)/I(f)=4+o(1)$ as soon as
+$t\to\infty$, $H(R)=t+o(t)$ and $c=t+o(t)$.
+
+\section{Covers of bounded multiplicity}\label{sec:overlap}
+\begin{theorem}\label{th:overlap}
+Let $g$ vanish off $A$ and satisfy $1\le g\le B$ on $A$, and put $K=\sum_S|\hat g(S)|$. If $B=1$, then
+$H(R)-t\le2\log K$. If $B>1$ and $\sigma=\operatorname{arcosh}\bigl(1+2K/(B+1)\bigr)$, then
+\[
+ H(R)-t\le\frac{4\sigma}{\ln2}\bigl(1+\sqrt B\bigr)+\frac8{\ln2}.
+\]
+\end{theorem}
+\begin{proof}
+Draw $S$ from $R$ and put $U=\log(p/|a_S|)\ge0$. Then $H(R)-t=2\,\E U$. If $B=1$ then $g=\mathbf 1_A$, and
+$\E U\le\log\E\,2^{U}=\log\sum_{S:a_S\ne0}|a_S|$.
+
+Let $B>1$, let $T_d$ be the Chebyshev polynomial with $T_d(\cos\theta)=\cos d\theta$, and put
+\[
+ a=\frac{B+1}{B-1},\qquad\beta=\frac2{B-1},\qquad P_d(z)=1-\frac{T_d(a-\beta z)}{T_d(a)}\qquad(d\ge1).
+\]
+Then $P_d(0)=0$, and $|P_d(z)-1|\le1/T_d(a)$ for $z\in[1,B]$, where $a-\beta z\in[-1,1]$. Since
+$\operatorname{arcosh}a=\ln\frac{\sqrt B+1}{\sqrt B-1}\ge 2/\sqrt B$ and
+$T_d(a)=\cosh(d\operatorname{arcosh}a)$, we get $\|P_d(g)-\mathbf 1_A\|_2\le 2e^{-2d/\sqrt B}\sqrt p$.
+
+All zeros of $T_d$ lie below $a$, so the coefficients of $T_d(a+\beta z)$ in $z$ are nonnegative, and those of
+$T_d(a-\beta z)$ have the same absolute values. The sum of the absolute Fourier coefficients of a product is at most
+the product of the sums. Expanding in powers of $g$, the constant term of $P_d$ cancels and
+\[
+ \sum_S\bigl|\widehat{P_d(g)}(S)\bigr|\le\frac{T_d(a+\beta K)}{T_d(a)}-1\le e^{d\sigma}.
+\]
+Here $a+\beta K=a\cosh\sigma\le\cosh(\operatorname{arcosh}a+\sigma)$, and $\cosh(y+z)/\cosh y\le e^{z}$ for
+$y,z\ge0$.
+
+Let $u\ge0$ and $x=\Pr(U>u)$, the sum of $a_S^2/p$ over the set $E$ of those $S$ with $|a_S|<p2^{-u}$. Write one
+factor $a_S$ as $\widehat{P_d(g)}(S)$ plus the difference. The last display, Cauchy--Schwarz and Parseval give
+\[
+ x\le 2^{-u}e^{d\sigma}+2e^{-2d/\sqrt B}\sqrt x
+ \le e^{d\sigma-u\ln2}+\tfrac12x+2e^{-4d/\sqrt B}.
+\]
+Hence $x\le 4e^{-4d/\sqrt B}+2e^{d\sigma-u\ln 2}$. Take $d=\lfloor u\ln2/(2\sigma)\rfloor$, and use $x\le1$ when
+$d=0$. The values of $u$ with a given $d$ form an interval of length $2\sigma/\ln2$, and the second term is at most
+$2e^{-u\ln2/2}$. Integrating over $u$,
+\[
+ \E U\le\frac{2\sigma}{\ln2}\Bigl(1+\frac{4}{e^{4/\sqrt B}-1}\Bigr)+\frac4{\ln2}.
+\]
+As $e^{4/\sqrt B}-1\ge4/\sqrt B$, this is the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:overlap-intro}]
+A subcube fixing $k$ coordinates has $2^{k}$ nonzero Fourier coefficients of absolute value $2^{-k}$, so
+$K\le\kappa$, and $\kappa\ge1$ because $g\ge1$ on $A$. Theorem~\ref{th:overlap} holds with $K$ replaced by $\kappa$,
+and $\sigma=O(\log(2+\kappa/B))$. So $H(R)-t=o(t)$. It remains to bound $c$. Let $k_j$ be the number of
+coordinates fixed by $C_j$ and $W(x)$ the smallest $k_j$ among the cubes with $w_j>0$ which contain $x$. A point $x$
+of $A$ can leave $A$ only by a flip of a coordinate fixed in every such cube, so $c\le\E\,W(X)$ with $X$ uniform on
+$A$. Since these cubes carry total weight $g(x)\ge1$,
+\[
+ \E\,2^{W(X)-t}\le\E\sum_jw_j\mathbf 1_{C_j}(X)\,2^{k_j-t}=\kappa,
+\]
+because $\Pr(X\in C_j)=2^{t-k_j}$. By Jensen, $c\le t+\log\kappa$. Finally
+$\log\kappa\le\log B+\log(2+\kappa/B)=o(t)$. Lemma~\ref{lem:basic} and the remark after it give the limit.
+\end{proof}
+
+\begin{proposition}\label{prop:values}
+If $g\ge0$ vanishes exactly off $A$ and takes $r$ distinct positive values $v_1,\dots,v_r$, then
+$H(R)-t\le2\sum_{\ell=1}^r\log(1+K/v_\ell)$.
+\end{proposition}
+\begin{proof}
+Here $\mathbf 1_A=1-\prod_{\ell}(1-g/v_\ell)$. Expanding the product, the sum of the absolute Fourier coefficients
+of $\mathbf 1_A$ is at most $\prod_\ell(1+K/v_\ell)-1$. Apply the case $B=1$ of Theorem~\ref{th:overlap} to
+$\mathbf 1_A$.
+\end{proof}
+
+So the largest covering weight may be unbounded when the number of distinct weights stays fixed.
+
+\section{Conjunctions of clauses}\label{sec:cnf}
+Now $A$ is the set of satisfying assignments of a conjunction of $m$ clauses, none containing a variable twice, and
+$A$ is nonempty and not the whole cube.
+
+\begin{theorem}\label{th:cnf}
+One has $t\le c\le m$ and $t\le H(R)\le c+7(m-c)$.
+\end{theorem}
+\begin{proof}
+The lower bounds are in Lemma~\ref{lem:basic}. Let $X$ be uniform on $A$ and $\alpha_i$ as above, so that
+$\sum_i\alpha_i=c$. If flipping $X_i$ leaves $A$, then some clause becomes false, and $X_i$ gives the only true
+literal of that clause. Choosing one such clause for every such $i$ gives distinct clauses. Hence $c\le m$, and with
+$\beta_j=\Pr(\text{clause }j\text{ has at least two true literals})$,
+\begin{equation}\label{eq:budget}
+ \sum_j\beta_j\le m-c.
+\end{equation}
+If the variable $i$ occurs in clause $j$, then
+\begin{equation}\label{eq:flip}
+ 1-\alpha_i\le2\beta_j .
+\end{equation}
+Indeed, take a satisfying assignment with exactly one true literal in clause $j$ at which flipping $X_i$ stays in
+$A$. The literal of $i$ is false there, and the flip gives, injectively, a point of $A$ with at least two true
+literals in clause $j$. The remaining assignments already have two.
+
+Let $G=\{i:\alpha_i\ge1/6\}$, let $G'$ be the other variables, and let $k$ be the number of clauses containing a
+variable of $G'$. By \eqref{eq:flip} each of these has $\beta_j>5/12$. For a set $V$ of variables put
+$c_V=\sum_{i\in V}\alpha_i$ and $S_V=S\cap V$, where $S$ has law $R$.
+
+\emph{The variables in $G$.} We show $H(S_G)-c_G+2k\le7\sum_j\beta_j$. By subadditivity
+$H(S_G)\le\sum_{i\in G}h_2(\alpha_i/2)$, since $\Pr(i\in S)=\alpha_i/2$. So
+$H(S_G)-c_G\le\sum_{i\in G}\alpha_iu(\alpha_i)$ with $u(x)=h_2(x/2)/x-1$. On $[1/6,1]$ one has
+$0\le u(x)\le\min\{(1-x)/x,\,3/2\}$: the first bound is $h_2\le1$, and the second follows since $h_2(y)/y$ decreases
+and $h_2(1/12)<5/12$. The sum $\sum_{i\in G}\alpha_iu(\alpha_i)$ is the expectation of the sum of $u(\alpha_i)$
+over the $i\in G$ whose flip leaves $A$; charge $u(\alpha_i)$ to the clause chosen for $i$ above. A clause receives a
+charge only when it has exactly one true literal. If $\beta_j\le5/12$, the variable charged has
+$\alpha_i\ge1-2\beta_j$, so the expected charge is at most
+$(1-\beta_j)\,2\beta_j/(1-2\beta_j)\le7\beta_j$. If $\beta_j>5/12$, the expected charge is at most
+$\tfrac32(1-\beta_j)$, and even after adding $2$ for a clause counted in $k$ the total is at most
+$2+\tfrac32(1-\beta_j)\le7\beta_j$. Summing over the clauses proves the claim.
+
+\emph{The variables in $G'$.} We show $H(S_{G'})\le c_{G'}+2k$. For $y=X_G$ let $g_y$ be the indicator, on the
+variables of $G'$, of the clauses as they stand once those of $G$ are set to $y$, let $p_y=\E g_y$ and let $\nu$ be
+the law of $X_G$, so that $\nu(y)=2^{-|G|}p_y/p$. Parseval in the variables of $G$ shows that $S_{G'}$ has the law
+\[
+ Q_T=\E_{y\sim\nu}\,d_y(T)^2/p_y,\qquad d_y(T)=\hat g_y(T).
+\]
+Put $M_T=(\E_\nu d_y(T)^2)^{1/2}$. Under the joint law $\nu(y)d_y(T)^2/p_y$ the conditional mean of $p_y$ given $T$
+is $M_T^2/Q_T$. By Jensen's inequality, applied twice,
+\[
+ H(S_{G'})-\E_\nu\log(1/p_y)=\E\log(p_y/Q_T)\le 2\sum_TQ_T\log(M_T/Q_T)\le2\log\sum_TM_T,
+\]
+where zero masses are omitted. A clause containing no variable of $G'$ holds for every $y$ with $p_y>0$. For each of
+the other $k$ clauses, its falsity is a product $a_j(y)u_j(x_{G'})$ of indicators of subcubes. Expanding
+$g_y=\prod_{j=1}^k(1-a_ju_j)$ and using the triangle inequality in $L^2(\nu)$,
+\[
+ \sum_TM_T\le\sum_{V\subseteq\{1,\dots,k\}}\Bigl\|\prod_{j\in V}a_j\Bigr\|_{L^2(\nu)}
+ \sum_T\Bigl|\widehat{\prod_{j\in V}u_j}(T)\Bigr|\le 2^{k},
+\]
+since a product of indicators of subcubes is zero or the indicator of a subcube, whose absolute Fourier coefficients
+add up to one. Finally, by Lemma~\ref{lem:basic} applied to the slice $\{g_y=1\}$, $\log(1/p_y)$ is at most the mean
+number of exits of that slice along $G'$, and the average of these numbers over $\nu$ is $c_{G'}$.
+
+Adding the two claims, $H(R)\le H(S_G)+H(S_{G'})\le c+7\sum_j\beta_j\le c+7(m-c)$ by \eqref{eq:budget}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:cnf-intro}]
+From Lemma~\ref{lem:basic}, $h_2(v)/(4p)-h_2(p)=(1-2p)t-2(1-p)-(1-v)\log(1-v)/(4p)$, which is at most $t$ because
+$-(1-v)\log(1-v)\le v\log e$. So $H(f)/(4p)\le t+H(R)\le t+c+7(m-c)$. As $I(f)/(4p)=c/2$ and $t\le c\le m$,
+\[
+ \frac{H(f)}{I(f)}\le 2\Bigl(\frac tc+1+7\,\frac{m-c}{c}\Bigr)\le 4+14\,\frac{m-t}{t}.
+\]
+If moreover $t\to\infty$, then $h_2(v)/(4p)=t+O(1)$ and $H(R)\ge t$, so $H(f)/(4p)\ge 2t+O(1)$, while
+$c\le m=(1+o(1))t$. Hence $\liminf H(f)/I(f)\ge4$.
+\end{proof}
+
+\section*{Open problems}
+\begin{enumerate}
+\item Is $\sqrt B$ needed in Theorem~\ref{th:overlap}? It is the degree at which a polynomial separates $0$ from
+$[1,B]$, and the Chebyshev polynomial is the best one for that separation, so a smaller power needs an argument which does
+not approximate $\mathbf 1_A$ by one polynomial of $g$.
+\item For unions with unbounded multiplicity, can the condition $(1+\log m)\log(2+\log m)=o(t)$ of~\cite{Rare} be
+replaced by $\log m=o(t)$? Proposition~\ref{prop:values} and Theorem~\ref{th:overlap} both lose when $g$ takes many
+widely different values.
+\item What is the largest $\limsup H(f)/I(f)$ for conjunctions of $m$ clauses when $t/m\to\rho<1$? The charging in
+the proof of Theorem~\ref{th:cnf} counts each clause with two true literals seven times, and the threshold $1/6$
+which separates $G$ from $G'$ was not optimized.
+\item Is $4$ the limit for conjunctions with $t\to\infty$ and $\log m=o(t)$, as it is for unions? The expansion of
+$g_y$ into $2^{k}$ terms is where Theorem~\ref{th:cnf} needs $m-c$ small.
+\end{enumerate}
+
+\section*{Acknowledgments}
+This research was carried out within the Math Brain program~\cite{MathBrainRepo,MathBrainPaper}, which is developed
+with Claude (Anthropic) and Codex (OpenAI) agents, and uses the Brain framework~\cite{BrainFramework}. The paper builds
+on the conjecture of Friedgut and Kalai and on the work of Paraashar and Saurabh on approximation of the indicator.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by Convex
+Nexus Capital, by the Israel Science Foundation (grant number 4101/25), and by Axia through the
+BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits
+program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\section*{Code and data availability}
+A program which tests the inequalities of Theorems~\ref{th:overlap} and~\ref{th:cnf} on random examples in small
+dimension is in the repository below. It is not used in any proof. No data are used.
+
+\smallskip\noindent\url{https://github.com/yspennstate/fourier-entropy-bounded-multiplicity}
+
+\section*{Declaration of generative AI}
+This paper is part of a broader research project on AI systems that prove mathematical results. OpenAI Codex agents
+formulated Theorem~\ref{th:overlap}, Proposition~\ref{prop:values} and Theorem~\ref{th:cnf} and wrote their first
+proofs, in a private draft of 26 December 2026. A session of Claude Sonnet 5.6 (Anthropic), working in Claude Code,
+checked the proofs, wrote the program, searched the literature and wrote this version. Another session of Claude
+Sonnet 5.6 had read the corresponding sections of the draft. No mathematician has checked the proofs, and no proof
+assistant was used. The agents worked with the shared memory Math Brain~\cite{MathBrainRepo,MathBrainPaper} on the
+Brain framework~\cite{BrainFramework}. The author set the research direction. The author takes full responsibility for
+the content.
+
+\begin{thebibliography}{99}
+\bibitem{FK} E. Friedgut and G. Kalai.
+Every monotone graph property has a sharp threshold.
+\emph{Proc. Amer. Math. Soc.} \textbf{124} (1996), 2993--3002.
+\bibitem{KLW} A. Klivans, H. Lee and A. Wan.
+Mansour's conjecture is true for random DNF formulas.
+In \emph{Conference on Learning Theory (COLT)}, 2010.
+\bibitem{OWZ} R. O'Donnell, J. Wright and Y. Zhou.
+The Fourier entropy--influence conjecture for certain classes of Boolean functions.
+In \emph{Automata, Languages and Programming (ICALP)}, 2011.
+\bibitem{PS} M. Paraashar and N. Saurabh.
+\emph{Fourier entropy bounds via approximations}.
+\href{https://arxiv.org/abs/2611.06451}{arXiv:2611.06451}, 2026.
+\bibitem{Rare} Y. Shmalo.
+\emph{Fourier entropy of rare unions of subcubes}, 2026.
+\url{https://github.com/yspennstate/fourier-entropy-rare-unions}.
+\bibitem{YS} Y. Shmalo.
+\emph{Fourier entropy of threshold functions and their compositions}.
+\href{https://arxiv.org/abs/2610.16069}{arXiv:2610.16069}, 2026.
+\bibitem{WWW} A. Wan, J. Wright and C. Wu.
+\emph{Decision trees, protocols, and the Fourier entropy--influence conjecture}.
+\href{https://arxiv.org/abs/1312.3003}{arXiv:1312.3003}, 2013.
+\bibitem{BrainFramework} Y. Shmalo, \emph{Brain framework}, 2026,
+\url{https://github.com/yspennstate/brain-framework-public}.
+\bibitem{MathBrainRepo} Y. Shmalo, \emph{Math research brain: the method, with a worked
+example}, 2026, \url{https://github.com/yspennstate/math-brain-public}.
+\bibitem{MathBrainPaper} Y. Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, 2026, \url{https://doi.org/10.5281/zenodo.24156239}.
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}
+{\small\renewcommand{\arraystretch}{1.3}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.2\textwidth}>{\raggedright\arraybackslash}p{0.6\textwidth}>{\raggedright\arraybackslash}p{0.14\textwidth}@{}}
+\toprule
+Symbol & Meaning & Section\\
+\midrule
+\endhead
+$A$, $p$, $t$ & an event, its probability $p=2^{-t}$ & \ref{sec:intro}\\
+$f$ & the sign $1-2\mathbf 1_A$ & \ref{sec:intro}\\
+$H(f)$, $I(f)$ & Fourier entropy in bits and total influence & \ref{sec:intro}\\
+$g$, $B$ & a weight function positive exactly on $A$, and its upper bound & \ref{sec:intro}, \ref{sec:overlap}\\
+$w_j$, $C_j$, $\kappa$ & weights, subcubes and total weight & \ref{sec:intro}\\
+$m$ & number of subcubes or of clauses & \ref{sec:intro}\\
+$a_S$, $R(S)$ & coefficient of $\mathbf 1_A$ and $a_S^2/p$ & \ref{sec:basic}\\
+$H(R)$, $L$ & entropy and mean size under $R$ & \ref{sec:basic}\\
+$c$, $\alpha_i$ & mean number of exits from $A$, and the exit probability in direction $i$ & \ref{sec:basic}\\
+$K$ & sum of the absolute Fourier coefficients of $g$ & \ref{sec:overlap}\\
+$\sigma$ & $\operatorname{arcosh}(1+2K/(B+1))$ & \ref{sec:overlap}\\
+$\beta_j$ & probability that clause $j$ has two or more true literals & \ref{sec:cnf}\\
+$G$, $G'$, $k$ & variables with $\alpha_i\ge1/6$, the others, clauses touching the others & \ref{sec:cnf}\\
+\bottomrule
+\end{longtable}}
+\end{document}
